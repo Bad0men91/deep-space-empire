@@ -1,0 +1,10 @@
+{
+  "name": "Star Wars: Resurgence",
+  "description": "A deep sci-fi galactic sandbox & roleplay universe featuring galactic bloodlines, family dynasties, autonomous AI living on planets, custom holding cantinas and taverns with interior roleplay comms, HoloNet radio charts, and persistent episodic memory.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

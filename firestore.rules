@@ -1,0 +1,355 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow create: if isOwner(userId);
+      allow update: if isAuthenticated();
+      allow delete: if isAdmin();
+    }
+    
+    match /characters/{charId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    match /{path=**}/properties/{propId} {
+      allow read: if isAuthenticated();
+    }
+    match /characters/{charId}/properties/{propId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /adminLogs/{logId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /bounties/{bountyId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /inventory/{itemId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+    
+    match /ships/{shipId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+
+    match /ship_parts/{partId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+
+    match /ship_crew/{crewId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    match /roleplay_messages/{msgId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && (request.resource.data.userId == request.auth.uid || request.resource.data.userId == 'system-ai');
+      allow update, delete: if isOwner(resource.data.userId) || isAdmin();
+    }
+
+    match /store_items/{itemId} {
+      allow read: if true;
+      allow create: if isAdmin();
+      // Allow any user to cache generated image URLs, but only admin can do full updates/deletes
+      allow update: if isAdmin() || (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['imageUrl']));
+      allow delete: if isAdmin();
+    }
+
+    match /locations/{locationId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /private_messages/{msgId} {
+      allow read, create: if isAuthenticated();
+      allow update, delete: if isOwner(resource.data.senderId) || isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow read: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && resource.data.userId == request.auth.uid;
+      allow delete: if isAuthenticated() && resource.data.userId == request.auth.uid || isAdmin();
+    }
+    
+    match /market_listings/{listingId} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.data.sellerId == request.auth.uid;
+      allow update: if isAuthenticated(); // allowing updates for buying
+      allow delete: if isAuthenticated(); // allowing deletes for buying/canceling
+    }
+    
+    match /system/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /characters/{charId}/journals/{journalId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(get(/databases/$(database)/documents/characters/$(charId)).data.userId);
+    }
+    
+    match /syndicates/{syndicateId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated(); // allowing members to contribute credits or owner to edit
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.founderId == request.auth.uid);
+      
+      match /members/{memberId} {
+        allow read: if true;
+        allow create: if isAuthenticated();
+        allow update, delete: if isAuthenticated();
+      }
+      
+      match /requests/{requestId} {
+        allow read: if true;
+        allow create: if isAuthenticated();
+        allow update, delete: if isAuthenticated();
+      }
+      
+      match /adventures/{adventureId} {
+        allow read: if true;
+        allow create: if isAuthenticated();
+        allow update, delete: if isAuthenticated();
+      }
+      
+      match /messages/{msgId} {
+        allow read, create: if isAuthenticated();
+        allow update, delete: if true;
+      }
+    }
+
+    match /radio_stats/{statId} {
+      allow read, write: if true;
+    }
+
+    match /radio_stats/{statId} {
+      allow read, write: if true;
+    }
+
+    match /companions/{compId} { allow read, write: if isAuthenticated(); }
+    match /memorials/{memorialId} {
+      allow read, create: if isAuthenticated();
+      allow update, delete: if isAdmin();
+    }
+    match /territory_sectors/{sectorId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /syndicate_turf_ops/{opId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /commodity_markets/{planetId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /custom_crafted_items/{itemId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /salvage_materials/{matId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /hyperspace_anomalies/{anomalyId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /captain_logs/{logId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /sabacc_matches/{matchId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /datacrons/{datacronId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /player_businesses/{bizId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /invitations/{invId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /planetary_outposts/{outpostId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /outposts/{outpostId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /carbonite_vault/{slabId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /bounty_targets/{targetId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /kyber_crystals/{crystalId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /crafted_lightsabers/{saberId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /decrypted_holocrons/{holocronId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /casino_tournaments/{tourneyId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /storefront_inventory/{invId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /storefront_staff/{staffId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /storefront_reviews/{reviewId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /swoop_tracks/{trackId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /swoop_racers/{racerId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /swoop_upgrades/{upgradeId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /senate_bills/{billId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /senate_votes/{voteId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /holo_frequencies/{freqId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /dm_threads/{threadId} {
+      allow read, write: if isAuthenticated();
+      match /messages/{msgId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+    match /direct_messages/{msgId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /companion_chats/{chatId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /ai_agents/{agentId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /ai_agent_orders/{orderId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /ai_agent_actions/{actionId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /supply_chain_routes/{routeId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /cantina_messages/{messageId} {
+      allow read: if true;
+      allow create: if isAuthenticated();
+      allow update, delete: if isAuthenticated();
+    }
+    match /cantina_presence/{presenceId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /agent_vector_memories/{memoryId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /holonet_news/{newsId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /stronghold_visitor_logs/{logId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /bounty_intel_posts/{postId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /establishment_messages/{msgId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /holonet_ads/{adId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /ai_holdings/{holdingId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /companion_roaming_logs/{logId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /agent_memories/{memId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /bloodline_children/{childId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /weddings/{weddingId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /marriage_records/{recordId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /radio_stats/{trackId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+    match /radio_daily_votes/{voteId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /public_directory/{listingId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /public_directory_guestbook/{entryId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /tamed_beasts/{beastId} {
+      allow read, write: if isAuthenticated();
+    }
+    match /venue_roleplay_comms/{msgId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+    match /ai_roaming_events/{eventId} {
+      allow read: if true;
+      allow create, update, delete: if isAuthenticated();
+    }
+  }
+}

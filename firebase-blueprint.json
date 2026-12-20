@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account and credits",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "credits": { "type": "number" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Character": {
+      "title": "Character",
+      "description": "Player character persona, stats, and allegiance",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "faction": { "type": "string" },
+        "bio": { "type": "string" },
+        "engineeringLevel": { "type": "number" },
+        "engineeringXp": { "type": "number" }
+      }
+    },
+    "TerritorySector": {
+      "title": "TerritorySector",
+      "description": "Sector control metrics for Dark Order, Obsidian Hand, Rebels, Mandalorians, and Custom Syndicates",
+      "type": "object",
+      "properties": {
+        "sectorId": { "type": "string" },
+        "name": { "type": "string" },
+        "controllingFaction": { "type": "string" },
+        "factionInfluence": { "type": "object" },
+        "flashpointActive": { "type": "boolean" },
+        "flashpointDescription": { "type": "string" }
+      }
+    },
+    "CommodityMarket": {
+      "title": "CommodityMarket",
+      "description": "Planetary commodity pricing and trade supply/demand",
+      "type": "object",
+      "properties": {
+        "planetId": { "type": "string" },
+        "planetName": { "type": "string" },
+        "securityLevel": { "type": "string" },
+        "prices": { "type": "object" }
+      }
+    },
+    "CustomCraftedItem": {
+      "title": "CustomCraftedItem",
+      "description": "Player engineered weapons, armor, mods, and components",
+      "type": "object",
+      "properties": {
+        "characterId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "tier": { "type": "string" },
+        "stats": { "type": "object" },
+        "installedMods": { "type": "array" }
+      }
+    },
+    "CaptainLog": {
+      "title": "CaptainLog",
+      "description": "Chronicle journal and recorded holo-audio transmissions",
+      "type": "object",
+      "properties": {
+        "characterId": { "type": "string" },
+        "title": { "type": "string" },
+        "entryType": { "type": "string" },
+        "content": { "type": "string" },
+        "classification": { "type": "string" },
+        "audioDataUrl": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    },
+    "PlayerBusiness": {
+      "title": "PlayerBusiness",
+      "description": "Player commercial real estate holding and enterprise",
+      "type": "object",
+      "properties": {
+        "characterId": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "industry": { "type": "string" },
+        "planet": { "type": "string" },
+        "level": { "type": "number" },
+        "propertyTier": { "type": "string" },
+        "baseHourlyRate": { "type": "number" },
+        "vault": { "type": "number" },
+        "vaultCapacity": { "type": "number" }
+      }
+    },
+    "PlanetaryOutpost": {
+      "title": "PlanetaryOutpost",
+      "description": "Player industrial base and harvester outpost",
+      "type": "object",
+      "properties": {
+        "characterId": { "type": "string" },
+        "userId": { "type": "string" },
+        "planet": { "type": "string" },
+        "outpostName": { "type": "string" },
+        "tier": { "type": "string" },
+        "powerGrid": { "type": "number" },
+        "powerUsed": { "type": "number" },
+        "defenseRating": { "type": "number" },
+        "shieldActive": { "type": "boolean" },
+        "harvesters": { "type": "array" },
+        "defenseTurrets": { "type": "array" },
+        "storedResources": { "type": "object" },
+        "lastHarvestTimestamp": { "type": "number" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "AiAgent": {
+      "title": "AiAgent",
+      "description": "Autonomous galactic AI agent with skills, starship, goals, and dynamic action capability",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "title": { "type": "string" },
+        "archetype": { "type": "string" },
+        "faction": { "type": "string" },
+        "level": { "type": "number" },
+        "skills": { "type": "object" },
+        "currentPlanet": { "type": "string" },
+        "ship": { "type": "object" },
+        "credits": { "type": "number" },
+        "isRecruited": { "type": "boolean" },
+        "primaryGoal": { "type": "string" }
+      }
+    },
+    "CantinaMessage": {
+      "title": "CantinaMessage",
+      "description": "Public real-time cantina messages, drink orders, dice games, and AI staff/patron interactions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "characterId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "senderAvatar": { "type": "string" },
+        "senderFaction": { "type": "string" },
+        "targetEntity": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    },
+    "AgentVectorMemory": {
+      "title": "AgentVectorMemory",
+      "description": "Persistent semantic vector memory embedding node for AI agents and companions",
+      "type": "object",
+      "properties": {
+        "agentId": { "type": "string" },
+        "characterId": { "type": "string" },
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "type": { "type": "string" },
+        "importance": { "type": "number" },
+        "emotionalWeight": { "type": "number" },
+        "tags": { "type": "array" },
+        "embedding": { "type": "array" },
+        "timestamp": { "type": "number" },
+        "accessCount": { "type": "number" },
+        "lastRecalledAt": { "type": "number" }
+      }
+    },
+    "HoloNetNewsItem": {
+      "title": "HoloNetNewsItem",
+      "description": "AI-penned galactic breaking news bulletin broadcast across the galaxy",
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string" },
+        "content": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "reporterSource": { "type": "string" },
+        "category": { "type": "string" },
+        "sector": { "type": "string" },
+        "importance": { "type": "string" },
+        "relatedCharacterName": { "type": "string" },
+        "createdAt": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/holonet_news/{newsId}": {
+      "schema": "HoloNetNewsItem",
+      "description": "Galactic breaking news bulletins and radio reports broadcast to all holoterminals"
+    },
+    "/agent_vector_memories/{memoryId}": {
+      "schema": "AgentVectorMemory",
+      "description": "Persistent vector database memory nodes for AI agent semantic recall and anti-repetition"
+    },
+    "/cantina_messages/{messageId}": {
+      "schema": "CantinaMessage",
+      "description": "Real-time shared public cantina chat, drink orders, and AI banter"
+    },
+    "/ai_agents/{agentId}": {
+      "schema": "AiAgent",
+      "description": "Autonomous dynamic galactic AI NPCs"
+    },
+    "/planetary_outposts/{outpostId}": {
+      "schema": "PlanetaryOutpost",
+      "description": "Player industrial bases and planetary resource outposts"
+    },
+    "/outposts/{outpostId}": {
+      "schema": "PlanetaryOutpost",
+      "description": "Legacy outpost records"
+    },
+    "/territory_sectors/{sectorId}": {
+      "schema": "TerritorySector",
+      "description": "Galactic sector territory control"
+    },
+    "/commodity_markets/{planetId}": {
+      "schema": "CommodityMarket",
+      "description": "Planetary market commodity prices"
+    },
+    "/custom_crafted_items/{itemId}": {
+      "schema": "CustomCraftedItem",
+      "description": "Player custom crafted equipment and weapon parts"
+    },
+    "/captain_logs/{logId}": {
+      "schema": "CaptainLog",
+      "description": "Ship log entries and holo-audio logs"
+    },
+    "/player_businesses/{bizId}": {
+      "schema": "PlayerBusiness",
+      "description": "Player commercial enterprises and business holdings"
+    }
+  }
+}

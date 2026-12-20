@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+:root {
+  --theme-primary: #38bdf8;
+  --theme-primary-muted: #94a3b8;
+  --theme-bg-main: #0c1118;
+  --theme-bg-panel: #121923;
+  --theme-bg-deep: #070a0f;
+  --theme-bg-hover: #182332;
+  --theme-border: #1e2d3f;
+  --rgb-primary: 56, 189, 248;
+  --hud-glow: 0 0 8px rgba(var(--rgb-primary), 0.25);
+  --hud-border-glow: 0 0 12px rgba(var(--rgb-primary), 0.12);
+}
+
+[data-theme="obsidian"] {
+  --theme-primary: #ef4444;
+  --theme-primary-muted: #d6a4a4;
+  --theme-bg-main: #140a0c;
+  --theme-bg-panel: #1d1012;
+  --theme-bg-deep: #090506;
+  --theme-bg-hover: #291418;
+  --theme-border: #3d1d22;
+  --rgb-primary: 239, 68, 68;
+  --hud-glow: 0 0 10px rgba(239, 68, 68, 0.3);
+}
+
+[data-theme="underworld"] {
+  --theme-primary: #f59e0b;
+  --theme-primary-muted: #d4be8d;
+  --theme-bg-main: #14110a;
+  --theme-bg-panel: #1d180e;
+  --theme-bg-deep: #0a0805;
+  --theme-bg-hover: #292112;
+  --theme-border: #3f321a;
+  --rgb-primary: 245, 158, 11;
+  --hud-glow: 0 0 10px rgba(245, 158, 11, 0.28);
+}
+
+[data-theme="empire"] {
+  --theme-primary: #e2e8f0;
+  --theme-primary-muted: #94a3b8;
+  --theme-bg-main: #101214;
+  --theme-bg-panel: #171a1e;
+  --theme-bg-deep: #08090a;
+  --theme-bg-hover: #22262c;
+  --theme-border: #2e343c;
+  --rgb-primary: 226, 232, 240;
+  --hud-glow: 0 0 8px rgba(226, 232, 240, 0.2);
+}
+
+[data-theme="mandalorian"] {
+  --theme-primary: #10b981;
+  --theme-primary-muted: #86b9a6;
+  --theme-bg-main: #081511;
+  --theme-bg-panel: #0f201a;
+  --theme-bg-deep: #040b09;
+  --theme-bg-hover: #152e25;
+  --theme-border: #1e4235;
+  --rgb-primary: 16, 185, 129;
+  --hud-glow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="syndicate"] {
+  --theme-primary: #a855f7;
+  --theme-primary-muted: #bfa8d8;
+  --theme-bg-main: #120c1a;
+  --theme-bg-panel: #1b1226;
+  --theme-bg-deep: #09060d;
+  --theme-bg-hover: #261936;
+  --theme-border: #3a2652;
+  --rgb-primary: 168, 85, 247;
+  --hud-glow: 0 0 10px rgba(168, 85, 247, 0.32);
+}
+
+[data-theme="aegis"] {
+  --theme-primary: #4ade80;
+  --theme-primary-muted: #98c7a8;
+  --theme-bg-main: #0b1610;
+  --theme-bg-panel: #122118;
+  --theme-bg-deep: #060c08;
+  --theme-bg-hover: #192f22;
+  --theme-border: #244532;
+  --rgb-primary: 74, 222, 128;
+  --hud-glow: 0 0 10px rgba(74, 222, 128, 0.3);
+}
+
+[data-theme="chiss"] {
+  --theme-primary: #60a5fa;
+  --theme-primary-muted: #93b4db;
+  --theme-bg-main: #0a1222;
+  --theme-bg-panel: #111d34;
+  --theme-bg-deep: #050912;
+  --theme-bg-hover: #18294a;
+  --theme-border: #243c6b;
+  --rgb-primary: 96, 165, 250;
+  --hud-glow: 0 0 10px rgba(96, 165, 250, 0.3);
+}
+
+/* Glow levels */
+[data-glow="subtle"] {
+  --hud-glow: none;
+  --hud-border-glow: none;
+}
+[data-glow="overdrive"] {
+  --hud-glow: 0 0 16px rgba(var(--rgb-primary), 0.55);
+  --hud-border-glow: 0 0 18px rgba(var(--rgb-primary), 0.28);
+}
+
+/* Text density scaling */
+[data-density="compact"] {
+  font-size: 14.5px;
+}
+[data-density="standard"] {
+  font-size: 15.5px;
+}
+[data-density="large"] {
+  font-size: 16.5px;
+}
+
+/* High contrast Tactical HUD Mode */
+[data-high-contrast="true"] {
+  --theme-bg-deep: #000000 !important;
+  --theme-bg-main: #05080c !important;
+  --theme-bg-panel: #0a111a !important;
+  --theme-border: var(--theme-primary) !important;
+}
+
+[data-high-contrast="true"] .glass-panel {
+  background: #081018 !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--theme-primary) !important;
+}
+
+/* Custom Hologram Color Tint Overrides */
+[data-holo-tint="cyan"] {
+  --theme-primary: #38bdf8 !important;
+  --rgb-primary: 56, 189, 248 !important;
+}
+[data-holo-tint="crimson"] {
+  --theme-primary: #ef4444 !important;
+  --rgb-primary: 239, 68, 68 !important;
+}
+[data-holo-tint="emerald"] {
+  --theme-primary: #10b981 !important;
+  --rgb-primary: 16, 185, 129 !important;
+}
+[data-holo-tint="amber"] {
+  --theme-primary: #f59e0b !important;
+  --rgb-primary: 245, 158, 11 !important;
+}
+[data-holo-tint="violet"] {
+  --theme-primary: #a855f7 !important;
+  --rgb-primary: 168, 85, 247 !important;
+}
+[data-holo-tint="beskar"] {
+  --theme-primary: #e2e8f0 !important;
+  --rgb-primary: 226, 232, 240 !important;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Chakra Petch", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-primary: var(--theme-primary);
+  --color-primary-muted: var(--theme-primary-muted);
+  --color-bg-main: var(--theme-bg-main);
+  --color-bg-panel: var(--theme-bg-panel);
+  --color-bg-deep: var(--theme-bg-deep);
+  --color-bg-hover: var(--theme-bg-hover);
+  --color-border: var(--theme-border);
+}
+
+html,
+body {
+  background-color: var(--theme-bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(var(--rgb-primary), 0.07) 0%, transparent 65%),
+    linear-gradient(180deg, var(--theme-bg-deep) 0%, #05070b 100%);
+  color: #cbd5e1;
+  background-attachment: fixed;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Chakra Petch", sans-serif;
+  text-wrap: balance;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* AAA Console Architectural Surface */
+.glass-panel,
+.console-panel {
+  background: color-mix(in srgb, var(--theme-bg-panel) 92%, #05070b);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.console-chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* AAA Console Controller & Keyboard Focus Reticle */
+.console-focus-active,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--theme-primary) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(var(--rgb-primary), 0.2), 0 0 18px rgba(var(--rgb-primary), 0.28) !important;
+  transition: box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), outline-color 120ms ease;
+}
+
+/* Never show broken or empty images when generated/stock URLs are scrubbed */
+img[src=""],
+img:not([src]) {
+  display: none !important;
+}
+
+/* Custom sleek dark console scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-primary);
+}
+
+.hide-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.hide-scrollbar,
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.glow-text {
+  text-shadow: var(--hud-glow);
+}
+
+.glow-border {
+  box-shadow: var(--hud-border-glow);
+}
+
+/* Optional User-Toggled FX (Off by default for crisp AAA console clarity) */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%);
+  background-size: 100% 2px;
+  opacity: 0.45;
+}
+
+.holo-scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.12) 1px, transparent 1px, transparent 3px);
+  opacity: 0.4;
+}
+
+.starfield-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+}
+
+.holo-scan-sweep {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 6px;
+  background: linear-gradient(180deg, transparent, rgba(var(--rgb-primary), 0.35), transparent);
+  pointer-events: none;
+  z-index: 9990;
+  animation: holo-laser-sweep 10s linear infinite;
+}
+
+@keyframes holo-laser-sweep {
+  0% { transform: translateY(-20px); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(102vh); opacity: 0; }
+}
+
+.holo-glitch-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9995;
+  overflow: hidden;
+}
+
+.holo-glitch-bar {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(var(--rgb-primary), 0.55);
+  animation: glitch-jitter 8s steps(2, start) infinite;
+}
+
+@keyframes glitch-jitter {
+  0%, 100% { top: -10%; opacity: 0; }
+  12% { top: 30%; opacity: 0.5; }
+  14% { top: 32%; opacity: 0; }
+  55% { top: 68%; opacity: 0.5; }
+  57% { top: 70%; opacity: 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
